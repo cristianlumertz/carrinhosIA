@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carros com Rede Neural e Algoritmo Genético</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <header>
+        <h1>Carros IA</h1>
+        <p>Rede neural evoluída com algoritmo genético.</p>
+      </header>
+
+      <section class="panel">
+        <h2>Modo</h2>
+        <div class="mode-row">
+          <button id="trainModeBtn" class="active">Treinamento</button>
+          <button id="demoModeBtn">Demonstração</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Pista</h2>
+        <select id="trackSelect">
+          <option value="0">Pista 1 - Retas e curva aberta</option>
+          <option value="1">Pista 2 - Chicanes</option>
+          <option value="2">Pista 3 - Curvas fechadas</option>
+        </select>
+      </section>
+
+      <section class="panel controls">
+        <h2>Controles</h2>
+        <button id="startBtn">Iniciar</button>
+        <button id="pauseBtn">Pausar/Continuar</button>
+        <button id="resetBtn">Reiniciar geração</button>
+        <button id="saveBtn">Salvar melhor</button>
+        <button id="loadBtn">Carregar salvo</button>
+        <button id="downloadBtn">Baixar JSON</button>
+        <button id="importBtn">Importar JSON</button>
+        <button id="testAllBtn">Testar 3 pistas</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </section>
+
+      <section class="panel stats">
+        <h2>Estatísticas</h2>
+        <dl>
+          <div><dt>Status</dt><dd id="status">Pausado</dd></div>
+          <div><dt>Geração</dt><dd id="generation">1</dd></div>
+          <div><dt>Vivos</dt><dd id="alive">0</dd></div>
+          <div><dt>Melhor fitness</dt><dd id="fitness">0</dd></div>
+          <div><dt>Progresso</dt><dd id="progress">0%</dd></div>
+          <div><dt>Checkpoints</dt><dd id="checkpoints">0/0</dd></div>
+          <div><dt>Salvos</dt><dd id="savedTracks">0/3</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel report">
+        <h2>Relatório</h2>
+        <p id="reportText">Treine uma pista, salve o melhor indivíduo e teste em modo demonstração.</p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <canvas id="simCanvas" width="1100" height="720" aria-label="Simulação dos carros"></canvas>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/sensor.js"></script>
+  <script src="js/car.js"></script>
+  <script src="js/genetic.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
